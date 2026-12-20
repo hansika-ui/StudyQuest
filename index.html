@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyQuest — Gamified Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">SQ</div>
+        <div>
+          <h1>StudyQuest</h1>
+          <span class="subtitle">Level up your focus</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="quests">Quests</button>
+        <button class="nav-btn" data-section="timer">Pomodoro</button>
+        <button class="nav-btn" data-section="achievements">Achievements</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-stat">
+          <span>Current Level</span>
+          <strong id="sidebar-level">LVL 1</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Streak</span>
+          <strong id="sidebar-streak">0 days</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Welcome / XP Banner -->
+      <section class="hero card">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">Welcome back, Explorer</span>
+            <h2 id="hero-title">Level 1 Scholar</h2>
+          </div>
+          <div class="level-pill" id="level-pill">LVL 1</div>
+        </div>
+        <div class="xp-row">
+          <span id="xp-text">0 / 100 XP to next level</span>
+          <span id="total-xp-text">Total: 0 XP</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="xp-bar" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Quests Completed</span>
+          <strong class="stat-value" id="stat-completed">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Current Streak</span>
+          <strong class="stat-value accent-lime" id="stat-streak">0</strong>
+          <span class="stat-sub">Best: <span id="stat-best-streak">0</span> days</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Focus Sessions</span>
+          <strong class="stat-value accent-violet" id="stat-pomodoros">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Badges Unlocked</span>
+          <strong class="stat-value" id="stat-badges">0 / 5</strong>
+        </div>
+      </section>
+
+      <!-- Dashboard / Quests Workspace -->
+      <div class="content-grid">
+        <!-- Left Column: Quest Form + List -->
+        <section class="card panel" id="quests-panel">
+          <div class="panel-header">
+            <h3>Study Quests</h3>
+            <div class="filters">
+              <select id="filter-status" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+              <select id="filter-subject" aria-label="Filter by subject">
+                <option value="all">All Subjects</option>
+              </select>
+            </div>
+          </div>
+
+          <form id="quest-form" class="quest-form">
+            <input type="hidden" id="edit-quest-id" />
+            <div class="form-row">
+              <input type="text" id="quest-title" placeholder="Quest title (e.g., Revise Binary Trees)" required />
+              <input type="text" id="quest-subject" placeholder="Subject (e.g., DSA)" required />
+            </div>
+            <div class="form-row">
+              <input type="text" id="quest-desc" placeholder="Short description (optional)" />
+            </div>
+            <div class="form-row three-col">
+              <select id="quest-priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+              </select>
+              <input type="date" id="quest-deadline" />
+              <button type="submit" class="btn btn-primary" id="quest-submit-btn">Add Quest (+20 XP)</button>
+            </div>
+            <button type="button" class="btn btn-ghost hidden" id="cancel-edit-btn">Cancel Edit</button>
+          </form>
+
+          <ul id="quest-list" class="quest-list"></ul>
+        </section>
+
+        <!-- Right Column: Pomodoro + Weekly Activity -->
+        <div class="side-panels">
+          <section class="card panel" id="timer-panel">
+            <div class="panel-header">
+              <h3>Pomodoro Focus</h3>
+              <div class="mode-switch">
+                <button class="mode-btn active" data-mode="focus">25m Focus</button>
+                <button class="mode-btn" data-mode="break">5m Break</button>
+              </div>
+            </div>
+            <div class="timer-display" id="timer-display">25:00</div>
+            <p class="timer-caption" id="timer-caption">Stay locked in. Finish a session to earn progress credit.</p>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timer-start">Start</button>
+              <button class="btn btn-secondary" id="timer-pause">Pause</button>
+              <button class="btn btn-ghost" id="timer-reset">Reset</button>
+            </div>
+          </section>
+
+          <section class="card panel">
+            <div class="panel-header">
+              <h3>Weekly Activity</h3>
+              <span class="muted">Last 7 days</span>
+            </div>
+            <div class="week-chart" id="week-chart"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <section class="card panel" id="achievements-panel">
+        <div class="panel-header">
+          <h3>Achievement Badges</h3>
+          <span class="muted">Complete milestones to unlock</span>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
